@@ -1,0 +1,268 @@
+% %-------------------------------------------------------------------------------
+% % Shivam Ruhela -- One-page resume
+% % Compile with pdfLaTeX (Overleaf default). Single column, ATS-friendly.
+% %-------------------------------------------------------------------------------
+% \documentclass[a4paper,10pt]{article}
+
+% \usepackage[a4paper,top=0.35in,bottom=0.35in,left=0.45in,right=0.45in]{geometry}
+% \usepackage[T1]{fontenc}
+% \usepackage[utf8]{inputenc}
+% \usepackage{charter}            % Bitstream Charter: clean, readable, ATS-safe text font
+% \usepackage{microtype}
+% \usepackage{enumitem}
+% \usepackage{titlesec}
+% \usepackage[hidelinks]{hyperref}
+
+% \pagestyle{empty}
+% \setlength{\parindent}{0pt}
+% \setlength{\parskip}{0pt}
+% \raggedbottom
+% \AtBeginDocument{\fontsize{9.5pt}{11.2pt}\selectfont}   % 9.5pt body text
+% \newcommand{\sep}{\hspace{5pt}\textbar\hspace{5pt}}
+
+% % Section headings: small caps, thin rule underneath
+% \titleformat{\section}{\large\bfseries\scshape}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+% \titlespacing*{\section}{0pt}{5pt}{3pt}
+
+% % Bullet lists
+% \setlist[itemize]{leftmargin=0.16in, itemsep=1pt, topsep=2pt, parsep=0pt, partopsep=0pt, label=\textbullet}
+
+% % Experience / project entry headers
+% \newcommand{\entry}[4]{%
+%   \textbf{#1} \hfill \textbf{#3}\\
+%   \textit{#2} \hfill \textit{#4}\par\vspace{1pt}}
+% \newcommand{\project}[3]{%
+%   \textbf{#1} -- #2 \hfill #3\par\vspace{1pt}}
+
+% \begin{document}
+
+% %----------------------------------------------------------------------- HEADER
+% \begin{center}
+%   {\LARGE\bfseries SHIVAM RUHELA}\\[2pt]
+%   Delhi NCR, India \sep{} +91 7678692079 \sep{}
+%   \href{mailto:official.shivam0103@gmail.com}{official.shivam0103@gmail.com}\\[2pt]
+%   \href{https://www.linkedin.com/in/shivam-dtu/}{linkedin.com/in/shivam-dtu} \sep{}
+%   \href{https://github.com/shivam-r1}{github.com/shivam-r1} \sep{}
+%   \href{https://leetcode.com/u/Shreeradhakrishna/}{leetcode.com/u/Shreeradhakrishna}
+% \end{center}
+% \vspace{-6pt}
+
+% %---------------------------------------------------------------------- SUMMARY
+% \section{Summary}
+% Full-stack developer (B.Tech CSE, Delhi Technological University, 2026) with three internships shipping
+% production web applications in Next.js, React, TypeScript, NestJS, Node.js and SQL Server. At Amdocs, built a
+% Python regression framework and Langfuse LLM-evaluation pipeline that cut GenAI chatbot validation time by
+% roughly 75\% per release.
+
+% %------------------------------------------------------------------- SKILLS
+% \section{Technical Skills}
+% \begin{itemize}[label={}, leftmargin=0pt, itemsep=1pt]
+%   \item \textbf{Languages:} TypeScript, JavaScript (ES6+), Python, SQL, C++
+%   \item \textbf{Frontend:} React.js, Next.js, HTML5, CSS3, Tailwind CSS, react-hook-form
+%   \item \textbf{Backend:} Node.js, NestJS, Express.js, REST API design, JWT authentication
+%   \item \textbf{Databases:} Microsoft SQL Server (T-SQL, stored procedures), PostgreSQL, MongoDB
+%   \item \textbf{AI / LLM:} Gemini API, LLM-as-judge evaluation (Langfuse), GenAI quality testing, prompt design
+%   \item \textbf{Tools \& DevOps:} Git, GitHub, Postman, Azure DevOps (CI/CD), Vercel
+%   \item \textbf{Core CS:} Data Structures and Algorithms, OOP, DBMS, Operating Systems, Computer Networks
+% \end{itemize}
+
+% %------------------------------------------------------------------ EXPERIENCE
+% \section{Experience}
+
+% \entry{Full Stack Developer Intern}{Infinity Assurance Solutions}{Aug 2026 -- Present}{New Delhi, India}
+% \begin{itemize}
+%   \item Built the end-to-end ``Buy Protection Plan'' purchase flow for the InfyVault customer portal (Next.js,
+%         NestJS, SQL Server): a 25-endpoint NestJS module for catalog, cart, promo codes, payment and
+%         cancellation, plus 7 pages and 60+ React components with react-hook-form and Yup validation.
+%   \item Integrated the Paytm payment gateway with checksum verification and an idempotent payment callback;
+%         wired post-payment claim registration and email, SMS and WhatsApp purchase notifications.
+%   \item Delivered 5 master-data modules (OEM, Part, Part Approval, Knowledge Base, Client Category) for the
+%         InfyMaster admin panel: 50+ REST endpoints with DTO validation, 9 T-SQL stored procedures and
+%         11 Next.js pages with approval workflow and bulk status toggles.
+%   \item Migrated the legacy OEM master into 3 normalised SQL Server tables via a 4-stage migration (schema,
+%         dry run, execute, rollback); integrated a PaddleOCR + Gemini Vision service to auto-fill purchase-bill
+%         and IMEI fields from uploaded bills.
+% \end{itemize}
+
+% \vspace{2pt}
+% \entry{Software Engineer Intern}{Amdocs}{Jan 2026 -- Jun 2026}{Gurugram, India}
+% \begin{itemize}
+%   \item Built a Python regression-testing framework for a production GenAI billing chatbot, cutting validation
+%         time per release from 2--3 hours to 30--40 minutes across 2--3 weekly releases.
+%   \item Designed an LLM-as-judge evaluation pipeline in Langfuse (GPT-4o judge) scoring 400--600 daily
+%         conversation traces on completeness, factual accuracy, tool accuracy, groundedness and format,
+%         surfacing quality regressions before release.
+%   \item Integrated the suite into the team's Azure DevOps CI/CD pipeline; found and drove to closure (ALM Octane)
+%         a defect where the chatbot answered confidently from incomplete billing data instead of flagging the failure.
+% \end{itemize}
+
+% \vspace{2pt}
+% \entry{Full Stack Developer Intern}{All India Diploma Engineers \& Officials Association (AIDEOA)}{Jan 2025 -- Jul 2025}{Remote}
+% \begin{itemize}
+%   \item Developed REST endpoints in Node.js, Express and MongoDB for the association's internal dashboard used
+%         by staff to manage member and organisational records.
+%   \item Secured dashboard routes with server-side JWT verification middleware and client-side token handling,
+%         restricting data access to authenticated users.
+% \end{itemize}
+
+% %-------------------------------------------------------------------- PROJECTS
+% \section{Projects}
+
+% \project{QuickAI}{AI content and resume-analysis SaaS \textit{(React, Node.js, Express, PostgreSQL, Gemini API)}}
+%         {\href{https://quick-ai-tech.vercel.app/}{Live} \sep{} \href{https://github.com/shivam-r1/QuickAi}{Code}}
+% \begin{itemize}
+%   \item Built and deployed a full-stack AI SaaS in two weeks: article generation, resume analysis, chat assistant
+%         and ClipDrop image generation.
+%   \item Built the resume-analysis pipeline: PDF text extraction (pdf-parse), structured Gemini prompts, and
+%         feedback on strengths, weaknesses and ATS compatibility.
+%   \item Designed the PostgreSQL schema and implemented authentication with per-user generation history.
+% \end{itemize}
+
+% \vspace{2pt}
+% \project{WanderLust}{Airbnb-style rental platform \textit{(MongoDB, Express, Node.js)}}
+%         {\href{https://wanderlust-u64j.onrender.com/}{Live} \sep{} \href{https://github.com/shivam-r1/Wanderlust_}{Code}}
+% \begin{itemize}
+%   \item Built listings, reviews, Cloudinary image uploads and Mapbox maps; wrote ownership-based Express
+%         middleware that verifies the logged-in user against each listing's creator before edits or deletion.
+% \end{itemize}
+
+% %------------------------------------------------------------------- EDUCATION
+% \section{Education}
+% \entry{Delhi Technological University}{B.Tech, Computer Science and Engineering \sep{} JEE Main 2022: 99.02 percentile (AIR 8915)}{2022 -- 2026}{New Delhi, India}
+
+% %---------------------------------------------------------------- ACHIEVEMENTS
+% \section{Achievements}
+% \begin{itemize}
+%   \item 500+ DSA problems solved across LeetCode (contest rating 1640), CodeChef and GeeksforGeeks.
+%   \item Mentor, Government of Delhi ``Desh Ke Mentor'' program; guided 4--5 Class 12 students on career planning.
+% \end{itemize}
+
+% \end{document}
+%-------------------------------------------------------------------------------
+% Shivam Ruhela -- One-page resume
+% Compile with pdfLaTeX (Overleaf default). Single column, ATS-friendly.
+%-------------------------------------------------------------------------------
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[a4paper,top=0.35in,bottom=0.35in,left=0.45in,right=0.45in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}            % Bitstream Charter: clean, readable, ATS-safe text font
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\renewcommand{\normalsize}{\fontsize{9.5pt}{11.2pt}\selectfont}   % 9.5pt body text
+\normalsize
+\newcommand{\sep}{\hspace{5pt}\textbar\hspace{5pt}}
+
+% Section headings: small caps, thin rule underneath
+\titleformat{\section}{\large\bfseries\scshape}{}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+
+% Bullet lists
+\setlist[itemize]{leftmargin=0.16in, itemsep=1pt, topsep=2pt, parsep=0pt, partopsep=0pt, label=\textbullet}
+
+% Experience / project entry headers
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill \textbf{#3}\\
+  \textit{#2} \hfill \textit{#4}\par\vspace{1pt}}
+\newcommand{\project}[3]{%
+  \textbf{#1} -- #2 \hfill #3\par\vspace{1pt}}
+
+\begin{document}
+
+%----------------------------------------------------------------------- HEADER
+\begin{center}
+  {\LARGE\bfseries SHIVAM RUHELA}\\[2pt]
+  Delhi NCR, India \sep{} +91 7678692079 \sep{}
+  \href{mailto:official.shivam0103@gmail.com}{official.shivam0103@gmail.com}\\[2pt]
+  \href{https://www.linkedin.com/in/shivam-dtu/}{linkedin.com/in/shivam-dtu} \sep{}
+  \href{https://github.com/shivam-r1}{github.com/shivam-r1} \sep{}
+  \href{https://leetcode.com/u/Shreeradhakrishna/}{leetcode.com/u/Shreeradhakrishna}
+\end{center}
+\vspace{-6pt}
+
+%---------------------------------------------------------------------- SUMMARY
+\section{Summary}
+Full-stack developer (B.Tech CSE, Delhi Technological University, 2026) with three internships shipping production
+Next.js, React, TypeScript, NestJS and SQL Server applications, plus GenAI test automation and LLM evaluation at Amdocs.
+
+%------------------------------------------------------------------- SKILLS
+\section{Technical Skills}
+\begin{itemize}[label={}, leftmargin=0pt, itemsep=1pt]
+  \item \textbf{Languages:} TypeScript, JavaScript (ES6+), Python, SQL, C++
+  \item \textbf{Frontend:} React.js, Next.js, HTML5, CSS3, Tailwind CSS, react-hook-form
+  \item \textbf{Backend \& Databases:} Node.js, NestJS, Express.js, REST APIs, JWT authentication, Microsoft SQL Server (T-SQL), PostgreSQL, MongoDB
+  \item \textbf{AI / LLM:} Gemini API, LLM-as-judge evaluation (Langfuse), GenAI quality testing, prompt design
+  \item \textbf{Tools \& DevOps:} Git, GitHub, Postman, Azure DevOps (CI/CD), Vercel
+  \item \textbf{Core CS:} Data Structures and Algorithms, OOP, DBMS, Operating Systems, Computer Networks
+\end{itemize}
+
+%------------------------------------------------------------------ EXPERIENCE
+\section{Experience}
+
+\entry{Full Stack Developer Intern}{Infinity Assurance Solutions}{Aug 2026 -- Present}{New Delhi, India}
+\begin{itemize}
+  \item Built the end-to-end ``Buy Protection Plan'' purchase flow for the InfyVault customer portal (Next.js, NestJS,
+        SQL Server): a 25-endpoint module for catalog, cart, promo codes, payment and cancellation, plus 7 pages and 60+ React components.
+  \item Integrated the Paytm payment gateway with checksum verification and an idempotent callback; wired post-payment
+        claim registration and email, SMS and WhatsApp notifications.
+  \item Delivered 5 InfyMaster admin-panel modules (OEM, Part, Part Approval, Knowledge Base, Client Category): 50+ REST
+        endpoints with DTO validation, 9 T-SQL stored procedures and 11 Next.js pages with approval workflow and bulk actions.
+  \item Migrated the legacy OEM master into 3 normalised SQL Server tables (4-stage: schema, dry run, execute, rollback);
+        integrated a PaddleOCR + Gemini Vision service to auto-fill purchase-bill and IMEI fields from uploads.
+\end{itemize}
+
+\vspace{2pt}
+\entry{Software Engineer Intern}{Amdocs}{Jan 2026 -- Jun 2026}{Gurugram, India}
+\begin{itemize}
+  \item Built a Python regression-testing framework for a production GenAI billing chatbot, cutting validation time per
+        release from 2--3 hours to 30--40 minutes across 2--3 weekly releases.
+  \item Designed a Langfuse LLM-as-judge pipeline (GPT-4o) scoring 400--600 daily conversation traces on completeness,
+        factual accuracy, tool accuracy, groundedness and format to catch quality regressions before release.
+  \item Integrated the suite into the team's Azure DevOps CI/CD pipeline; found and drove to closure (ALM Octane) a defect
+        where the chatbot answered confidently from incomplete billing data instead of flagging the failure.
+\end{itemize}
+
+\vspace{2pt}
+\entry{Full Stack Developer Intern}{All India Diploma Engineers \& Officials Association (AIDEOA)}{Jan 2025 -- Jul 2025}{Remote}
+\begin{itemize}
+  \item Developed REST endpoints in Node.js, Express and MongoDB for the association's internal staff dashboard and secured
+        its routes with server-side JWT verification middleware and client-side token handling.
+\end{itemize}
+
+%-------------------------------------------------------------------- PROJECTS
+\section{Projects}
+
+\project{QuickAI}{AI content and resume-analysis SaaS \textit{(React, Node.js, Express, PostgreSQL, Gemini API)}}
+        {\href{https://quick-ai-tech.vercel.app/}{Live} \sep{} \href{https://github.com/shivam-r1/QuickAi}{Code}}
+\begin{itemize}
+  \item Shipped a full-stack AI SaaS in two weeks (article generation, resume analysis, chat assistant, ClipDrop image
+        generation) with a PostgreSQL schema and authentication with per-user generation history.
+  \item Built the resume-analysis pipeline: pdf-parse text extraction and structured Gemini prompts returning strengths,
+        weaknesses and ATS-compatibility feedback.
+\end{itemize}
+
+\vspace{2pt}
+\project{WanderLust}{Airbnb-style rental platform \textit{(MongoDB, Express, Node.js)}}
+        {\href{https://wanderlust-u64j.onrender.com/}{Live} \sep{} \href{https://github.com/shivam-r1/Wanderlust_}{Code}}
+\begin{itemize}
+  \item Built listings, reviews, Cloudinary image uploads and Mapbox maps; wrote ownership-based Express middleware
+        that verifies the logged-in user against each listing's creator before edits or deletion.
+\end{itemize}
+
+%------------------------------------------------------ EDUCATION & ACHIEVEMENTS
+\section{Education \& Achievements}
+\entry{Delhi Technological University}{B.Tech, Computer Science and Engineering \sep{} JEE Main 2022: 99.02 percentile (AIR 8915)}{2022 -- 2026}{New Delhi, India}
+\begin{itemize}
+  \item 500+ DSA problems solved across LeetCode (contest rating 1640), CodeChef and GeeksforGeeks.
+  \item Mentor, Government of Delhi ``Desh Ke Mentor'' program; guided 4--5 Class 12 students on career planning.
+\end{itemize}
+
+\end{document}
