@@ -37,7 +37,7 @@ export function Hero() {
           <h1
             className={cn(
               revealLcp,
-              "mt-3 text-balance text-4xl font-semibold tracking-tight delay-[80ms] sm:text-5xl md:text-6xl lg:text-7xl"
+              "mt-3 text-balance text-4xl font-semibold tracking-tight [animation-delay:80ms] sm:text-5xl md:text-6xl lg:text-7xl"
             )}
           >
             {siteConfig.name}
@@ -46,13 +46,13 @@ export function Hero() {
           <p
             className={cn(
               reveal,
-              "mt-4 text-2xl font-medium tracking-tight text-muted-foreground delay-[160ms] sm:text-3xl md:text-4xl"
+              "mt-4 text-2xl font-medium tracking-tight text-muted-foreground [animation-delay:160ms] sm:text-3xl md:text-4xl"
             )}
           >
             <RoleRotator roles={hero.roles} />
           </p>
 
-          <div className={cn(revealLcp, "delay-[240ms]")}>
+          <div className={cn(revealLcp, "[animation-delay:240ms]")}>
             <p className="mt-6 text-lg font-medium text-foreground sm:text-xl">
               {siteConfig.tagline}
             </p>
@@ -61,7 +61,7 @@ export function Hero() {
             </p>
           </div>
 
-          <div className={cn(reveal, "mt-8 flex flex-wrap items-center gap-3 delay-[320ms]")}>
+          <div className={cn(reveal, "mt-8 flex flex-wrap items-center gap-3 [animation-delay:320ms]")}>
             <Button asChild size="lg">
               <a href={hero.primaryCta.href}>
                 {hero.primaryCta.label}
@@ -73,7 +73,7 @@ export function Hero() {
             </Button>
           </div>
 
-          <div className={cn(reveal, "mt-8 delay-[400ms]")}>
+          <div className={cn(reveal, "mt-8 [animation-delay:400ms]")}>
             <SocialLinks className="-ml-2" />
           </div>
         </div>

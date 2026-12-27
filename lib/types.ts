@@ -44,6 +44,8 @@ export interface SiteConfig {
   locale: string;
   location: string;
   email: string;
+  /** Display format; spaces are stripped for the tel: link. */
+  phone: string;
   resumeUrl: string;
   photo: ImageAsset;
   socials: SocialLink[];
@@ -90,8 +92,8 @@ export interface ExperienceItem {
 
 export type ProjectCategory = "Full Stack" | "AI / LLM" | "Backend" | "Frontend";
 
-/** case-study: professional work without public source; personal: open source. */
-export type ProjectKind = "case-study" | "personal";
+/** case-study: professional work without public source; team: group project; personal: open source. */
+export type ProjectKind = "case-study" | "team" | "personal";
 
 export interface ProjectLinks {
   github?: string;

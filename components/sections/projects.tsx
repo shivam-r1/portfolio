@@ -12,7 +12,7 @@ export function Projects() {
       id="projects"
       eyebrow="Projects"
       title="Things I have built"
-      description="Production work at Infinity Assurance as case studies, plus open-source side projects."
+      description="A live platform built with a team, plus my own open-source projects."
     >
       <FadeIn>
         <ProjectsGrid projects={ordered} />

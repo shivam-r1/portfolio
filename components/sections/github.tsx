@@ -30,6 +30,9 @@ export async function GitHub() {
   );
 }
 
+/** Below this many contributions a year the calendar is mostly empty, so it stays hidden. */
+const MIN_CONTRIBUTIONS_FOR_CALENDAR = 100;
+
 /* ---- Happy path ------------------------------------------------------- */
 
 interface StatTile {
@@ -44,48 +47,60 @@ function GitHubActivity({ data }: { data: GitHubData }) {
     { label: "Public repos", value: data.profile.publicRepos, icon: FolderGit2 },
     { label: "Stars earned", value: data.profile.totalStars, icon: Star },
     { label: "Followers", value: data.profile.followers, icon: Users },
-  ];
+  ].filter((stat) => stat.value > 0);
+  const showCalendar = data.contributions.total >= MIN_CONTRIBUTIONS_FOR_CALENDAR;
+
+  const profileLink = (
+    <a
+      href={data.profile.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+    >
+      <GitHubIcon className="h-4 w-4" />@{data.profile.login}
+    </a>
+  );
 
   return (
     <div className="space-y-8">
-      <FadeIn>
-        <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="rounded-xl border bg-card p-4 shadow-sm sm:p-5">
-              <dt className="flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
-                <stat.icon className="h-4 w-4 text-primary" aria-hidden="true" />
-                {stat.label}
-              </dt>
-              <dd className="mt-2 font-mono text-2xl font-semibold tracking-tight sm:text-3xl">
-                {stat.value.toLocaleString("en")}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </FadeIn>
+      {stats.length > 0 ? (
+        <FadeIn>
+          <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="rounded-xl border bg-card p-4 shadow-sm sm:p-5">
+                <dt className="flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
+                  <stat.icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                  {stat.label}
+                </dt>
+                <dd className="mt-2 font-mono text-2xl font-semibold tracking-tight sm:text-3xl">
+                  {stat.value.toLocaleString("en")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </FadeIn>
+      ) : null}
 
-      <FadeIn delay={0.05}>
-        <div className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold">Contributions in the last year</h3>
-            <a
-              href={data.profile.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-            >
-              <GitHubIcon className="h-4 w-4" />@{data.profile.login}
-            </a>
+      {showCalendar ? (
+        <FadeIn delay={0.05}>
+          <div className="rounded-xl border bg-card p-4 shadow-sm sm:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold">Contributions in the last year</h3>
+              {profileLink}
+            </div>
+            <ContributionCalendar weeks={data.contributions.weeks} total={data.contributions.total} />
           </div>
-          <ContributionCalendar weeks={data.contributions.weeks} total={data.contributions.total} />
-        </div>
-      </FadeIn>
+        </FadeIn>
+      ) : null}
 
       {data.repos.length > 0 ? (
         <FadeIn delay={0.1}>
-          <h3 className="mb-4 text-sm font-semibold">
-            {data.repoSource === "pinned" ? "Pinned repositories" : "Top repositories"}
-          </h3>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold">
+              {data.repoSource === "pinned" ? "Pinned repositories" : "Top repositories"}
+            </h3>
+            {showCalendar ? null : profileLink}
+          </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.repos.map((repo) => (
               <li key={repo.url}>

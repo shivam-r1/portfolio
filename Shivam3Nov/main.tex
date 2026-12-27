@@ -71,15 +71,15 @@
 
 % \entry{Full Stack Developer Intern}{Infinity Assurance Solutions}{Aug 2026 -- Present}{New Delhi, India}
 % \begin{itemize}
-%   \item Built the end-to-end ``Buy Protection Plan'' purchase flow for the InfyVault customer portal (Next.js,
+%   \item Built the end-to-end ``Buy Protection Plan'' purchase flow for the company customer portal (Next.js,
 %         NestJS, SQL Server): a 25-endpoint NestJS module for catalog, cart, promo codes, payment and
 %         cancellation, plus 7 pages and 60+ React components with react-hook-form and Yup validation.
 %   \item Integrated the Paytm payment gateway with checksum verification and an idempotent payment callback;
 %         wired post-payment claim registration and email, SMS and WhatsApp purchase notifications.
-%   \item Delivered 5 master-data modules (OEM, Part, Part Approval, Knowledge Base, Client Category) for the
-%         InfyMaster admin panel: 50+ REST endpoints with DTO validation, 9 T-SQL stored procedures and
+%   \item Delivered 5 master-data modules for the company
+%         admin panel: 50+ REST endpoints with DTO validation, 9 T-SQL stored procedures and
 %         11 Next.js pages with approval workflow and bulk status toggles.
-%   \item Migrated the legacy OEM master into 3 normalised SQL Server tables via a 4-stage migration (schema,
+%   \item Migrated a legacy master table into 3 normalised SQL Server tables via a 4-stage migration (schema,
 %         dry run, execute, rollback); integrated a PaddleOCR + Gemini Vision service to auto-fill purchase-bill
 %         and IMEI fields from uploaded bills.
 % \end{itemize}
@@ -198,7 +198,7 @@ Next.js, React, TypeScript, NestJS and SQL Server applications, plus GenAI test 
 \begin{itemize}[label={}, leftmargin=0pt, itemsep=1pt]
   \item \textbf{Languages:} TypeScript, JavaScript (ES6+), Python, SQL, C++
   \item \textbf{Frontend:} React.js, Next.js, HTML5, CSS3, Tailwind CSS, react-hook-form
-  \item \textbf{Backend \& Databases:} Node.js, NestJS, Express.js, REST APIs, JWT authentication, Microsoft SQL Server (T-SQL), PostgreSQL, MongoDB
+  \item \textbf{Backend \& Databases:} Node.js, NestJS, Express.js, REST APIs, JWT authentication, Microsoft SQL Server (T-SQL), PostgreSQL, MongoDB, Redis
   \item \textbf{AI / LLM:} Gemini API, LLM-as-judge evaluation (Langfuse), GenAI quality testing, prompt design
   \item \textbf{Tools \& DevOps:} Git, GitHub, Postman, Azure DevOps (CI/CD), Vercel
   \item \textbf{Core CS:} Data Structures and Algorithms, OOP, DBMS, Operating Systems, Computer Networks
@@ -209,13 +209,13 @@ Next.js, React, TypeScript, NestJS and SQL Server applications, plus GenAI test 
 
 \entry{Full Stack Developer Intern}{Infinity Assurance Solutions}{Aug 2026 -- Present}{New Delhi, India}
 \begin{itemize}
-  \item Built the end-to-end ``Buy Protection Plan'' purchase flow for the InfyVault customer portal (Next.js, NestJS,
+  \item Built the end-to-end ``Buy Protection Plan'' purchase flow for the company's customer portal (Next.js, NestJS,
         SQL Server): a 25-endpoint module for catalog, cart, promo codes, payment and cancellation, plus 7 pages and 60+ React components.
   \item Integrated the Paytm payment gateway with checksum verification and an idempotent callback; wired post-payment
         claim registration and email, SMS and WhatsApp notifications.
-  \item Delivered 5 InfyMaster admin-panel modules (OEM, Part, Part Approval, Knowledge Base, Client Category): 50+ REST
+  \item Delivered 5 modules for the company's internal admin panel: 50+ REST
         endpoints with DTO validation, 9 T-SQL stored procedures and 11 Next.js pages with approval workflow and bulk actions.
-  \item Migrated the legacy OEM master into 3 normalised SQL Server tables (4-stage: schema, dry run, execute, rollback);
+  \item Migrated a legacy master table into 3 normalised SQL Server tables (4-stage: schema, dry run, execute, rollback);
         integrated a PaddleOCR + Gemini Vision service to auto-fill purchase-bill and IMEI fields from uploads.
 \end{itemize}
 
@@ -240,6 +240,16 @@ Next.js, React, TypeScript, NestJS and SQL Server applications, plus GenAI test 
 %-------------------------------------------------------------------- PROJECTS
 \section{Projects}
 
+\project{FreewayStudy}{Live study platform, team of 4 \textit{(Next.js, TypeScript, Node.js, Express, MongoDB, Redis)}}
+        {\href{https://www.freewaystudy.in/}{Live}}
+\begin{itemize}
+  \item Built most of the backend and part of the frontend: a 120+ endpoint REST API for study resources, AI resume
+        builder, portfolio generator, project marketplace and admin panel, with JWT and Google/GitHub sign-in.
+  \item Served student portfolios on wildcard subdomains from gzip-compressed HTML in MongoDB with a Redis cache, and
+        sent admin email campaigns in batches sized for serverless time limits.
+\end{itemize}
+
+\vspace{2pt}
 \project{QuickAI}{AI content and resume-analysis SaaS \textit{(React, Node.js, Express, PostgreSQL, Gemini API)}}
         {\href{https://quick-ai-tech.vercel.app/}{Live} \sep{} \href{https://github.com/shivam-r1/QuickAi}{Code}}
 \begin{itemize}
@@ -249,20 +259,12 @@ Next.js, React, TypeScript, NestJS and SQL Server applications, plus GenAI test 
         weaknesses and ATS-compatibility feedback.
 \end{itemize}
 
-\vspace{2pt}
-\project{WanderLust}{Airbnb-style rental platform \textit{(MongoDB, Express, Node.js)}}
-        {\href{https://wanderlust-u64j.onrender.com/}{Live} \sep{} \href{https://github.com/shivam-r1/Wanderlust_}{Code}}
-\begin{itemize}
-  \item Built listings, reviews, Cloudinary image uploads and Mapbox maps; wrote ownership-based Express middleware
-        that verifies the logged-in user against each listing's creator before edits or deletion.
-\end{itemize}
-
 %------------------------------------------------------ EDUCATION & ACHIEVEMENTS
 \section{Education \& Achievements}
 \entry{Delhi Technological University}{B.Tech, Computer Science and Engineering \sep{} JEE Main 2022: 99.02 percentile (AIR 8915)}{2022 -- 2026}{New Delhi, India}
 \begin{itemize}
   \item 500+ DSA problems solved across LeetCode (contest rating 1640), CodeChef and GeeksforGeeks.
-  \item Mentor, Government of Delhi ``Desh Ke Mentor'' program; guided 4--5 Class 12 students on career planning.
+  \item Mentor, Government of Delhi ``Desh Ke Mentor'' program (Jan -- Apr 2023); guided 4--5 Class 12 students on career planning.
 \end{itemize}
 
 \end{document}

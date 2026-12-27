@@ -12,6 +12,12 @@ interface ProjectCardProps {
   priority?: boolean;
 }
 
+const kindLabel: Record<Project["kind"], string> = {
+  "case-study": "Case study",
+  team: "Team project",
+  personal: "Open source",
+};
+
 /** A link is shown only once its TODO_ placeholder has been replaced in lib/data.ts. */
 const isReady = (href?: string): href is string => Boolean(href) && !href!.startsWith("TODO");
 
@@ -32,8 +38,8 @@ export function ProjectCard({ project, priority = false }: ProjectCardProps) {
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
         <div className="absolute left-3 top-3 flex gap-2">
-          <Badge variant={project.kind === "case-study" ? "accent" : "secondary"}>
-            {project.kind === "case-study" ? "Case study" : "Open source"}
+          <Badge variant="secondary">
+            {kindLabel[project.kind]}
           </Badge>
           {project.featured ? <Badge>Featured</Badge> : null}
         </div>

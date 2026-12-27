@@ -1,4 +1,4 @@
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 import { FadeIn } from "@/components/motion";
 import { ContactForm } from "@/components/sections/contact-form";
@@ -38,6 +38,15 @@ export function Contact() {
                 ) : (
                   <span className="text-muted-foreground">Email address coming soon</span>
                 )}
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <a
+                  href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                  className="underline-offset-4 hover:text-primary hover:underline"
+                >
+                  {siteConfig.phone}
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
